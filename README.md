@@ -61,6 +61,9 @@ ERPNext is powerful. But the default interface is overwhelming — too many menu
 
 ## What You Get
 
+### Arabic / RTL
+Change the language to Arabic and the whole theme mirrors automatically — toolbar, sidebar, forms, tables, panels, login and Workspace Classic — while English stays exactly as it is. Arabic uses a system font stack only; see the [RTL guide](docs/rtl.md) for details and the safe update procedure.
+
 ### Command Palette — `Ctrl+K`
 Press `Ctrl+K` from anywhere. Type what you're looking for — a document, a list, a setting — and navigate instantly. No menu hunting. No memorizing paths.
 

@@ -42,3 +42,31 @@ Change language,تغيير اللغة
 Account,الحساب
 Close,إغلاق
 Home,الرئيسية
+All Apps,جميع التطبيقات
+Jump to any workspace from here,انتقل إلى أي مساحة عمل من هنا
+Search apps…,ابحث في التطبيقات…
+Workspace data unavailable.,بيانات مساحة العمل غير متاحة.
+1 workspace is hidden by your module settings. Ask your administrator if you need it.,مساحة عمل واحدة مخفية بسبب إعدادات الوحدات الخاصة بك. اطلب من مسؤول النظام إذا كنت بحاجة إليها.
+{0} workspaces are hidden by your module settings. Ask your administrator if you need them.,{0} مساحات عمل مخفية بسبب إعدادات الوحدات الخاصة بك. اطلب من مسؤول النظام إذا كنت بحاجة إليها.
+No apps match your search.,لا توجد تطبيقات مطابقة لبحثك.
+Loading,جارٍ التحميل
+Please wait,يرجى الانتظار
+Module,الوحدة
+"Students, fees, exams & attendance",الطلاب والرسوم والامتحانات والحضور
+"Invoices, ledger & balance sheets",الفواتير ودفتر الأستاذ وقوائم المركز المالي
+"Quotations, orders & customers",عروض الأسعار والطلبات والعملاء
+"Leads, deals & opportunities",العملاء المحتملون والصفقات والفرص
+"Purchase orders & suppliers",أوامر الشراء والموردون
+"Warehouses, items & deliveries",المستودعات والأصناف والتسليمات
+"Employees, attendance & leave",الموظفون والحضور والإجازات
+"Salary slips & payroll runs",قسائم الرواتب ودورات دفع الرواتب
+"Work orders & production planning",أوامر العمل وتخطيط الإنتاج
+"Tasks, timesheets & milestones",المهام وسجلات الدوام والمعالم الرئيسية
+"Quality inspections & feedback",فحوص الجودة والتغذية الراجعة
+"Issues, SLA & customer portal",المشكلات واتفاقيات مستوى الخدمة وبوابة العملاء
+"Fixed assets & depreciation",الأصول الثابتة والإهلاك
+"Loan management & repayments",إدارة القروض ومدفوعات السداد
+"Patients, appointments & billing",المرضى والمواعيد والفوترة
+"Web pages, blog & store",صفحات الويب والمدونة والمتجر
+"System configuration & setup",تهيئة النظام وإعداده
+Solvronix platform settings,إعدادات منصة Solvronix

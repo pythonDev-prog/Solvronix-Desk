@@ -2369,8 +2369,10 @@ html[data-theme="dark"] .st-ud-app-ver {
   transform: none !important;
 }
 
-/* ── RTL (right-to-left languages: fa, ar, he, ur …) ──────────────────────── */
-/* Only fix dropdown internal direction — toolbar/sidebar layout is left to Frappe */
+/* ── RTL (right-to-left languages: ar, he, fa, ps …) ───────────────────────── */
+/* Baseline dropdown direction kept here; the full theme mirroring (toolbar,
+   sidebar, panels, forms, login, Workspace Classic, Theme Studio) lives in
+   public/css/rtl.css so this stylesheet stays LTR-first. */
 html[dir="rtl"] #st-user-dropdown {
   direction: rtl;
   text-align: right;

@@ -49,7 +49,7 @@ class NavigationRoutingTest(unittest.TestCase):
 
         self.assertIn("/assets/solvronix_desk/js/solvronix_desk.js?v=73", hooks)
         self.assertIn("/assets/solvronix_desk/js/command_palette.js?v=11", hooks)
-        self.assertIn("/assets/solvronix_desk/js/module_cards.js?v=13", hooks)
+        self.assertIn("/assets/solvronix_desk/js/module_cards.js?v=14", hooks)
 
     def test_app_tiles_prefer_the_workspace_icon(self):
         js = MODULE_CARDS.read_text(encoding="utf-8")

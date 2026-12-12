@@ -286,13 +286,18 @@
   function fitMenus(nav, menus) {
     var host = nav.querySelector(".st-ws-menus");
     var right = document.querySelector("#st-top-toolbar .st-tb-right");
+    var rtl = document.documentElement.getAttribute("dir") === "rtl";
     for (var count = menus.length; count >= 0; count--) {
       host.innerHTML = foldMenus(menus, count).map(menuHtml).join("");
       if (!right || !host.offsetParent) return;
-      var limit = right.getBoundingClientRect().left - 12;
-      /* The menus box may shrink (min-width: 0) while its last menu spills
-         out under the toolbar tools; measure the content, not the box. */
-      if (host.getBoundingClientRect().left + host.scrollWidth <= limit) return;
+      var tools = right.getBoundingClientRect();
+      var box = host.getBoundingClientRect();
+      /* RTL menus flow right-to-left and overflow past the container's left
+         edge, so the content's leading edge is right - scrollWidth. */
+      var fits = rtl
+        ? box.right - host.scrollWidth >= tools.right + 12
+        : box.left + host.scrollWidth <= tools.left - 12;
+      if (fits) return;
     }
   }
 

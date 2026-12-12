@@ -101,7 +101,8 @@ solvronix_desk.AllApps = class AllApps {
 			var $c = $(this);
 			var title = ($c.find(".st-ws-card-name").text() || "").toLowerCase();
 			var desc = ($c.find(".st-ws-card-desc").text() || "").toLowerCase();
-			var match = !q || title.indexOf(q) !== -1 || desc.indexOf(q) !== -1;
+			var search = ($c.attr("data-search") || "").toLowerCase();
+			var match = !q || title.indexOf(q) !== -1 || desc.indexOf(q) !== -1 || search.indexOf(q) !== -1;
 			$c.toggle(match);
 			if (match) any = true;
 		});

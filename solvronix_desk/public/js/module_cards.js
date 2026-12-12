@@ -97,6 +97,12 @@
 
   function wsDesc(title) {
     var cfg = wsConfig(title);
+    return cfg ? __(cfg.desc) : "";
+  }
+
+  /* Untranslated description, kept only so search matches in any language */
+  function wsDescSource(title) {
+    var cfg = wsConfig(title);
     return cfg ? cfg.desc : "";
   }
 
@@ -147,8 +153,8 @@
       html += '<div class="st-ws-card st-skeleton">' +
               '<div class="st-ws-card-icon"></div>' +
               '<div class="st-ws-card-info">' +
-              '<div class="st-ws-card-name">Loading</div>' +
-              '<div class="st-ws-card-desc">Please wait</div>' +
+              '<div class="st-ws-card-name">' + __("Loading") + '</div>' +
+              '<div class="st-ws-card-desc">' + __("Please wait") + '</div>' +
               '</div></div>';
     }
     html += '</div>';
@@ -164,22 +170,31 @@
 
   /* ── Render one card ─────────────────────────────────────────── */
   function buildCard(page, idx) {
-    var title = page.title || page.name || "Module";
+    var rawTitle = page.title || page.name || __("Module");
+    /* Admin's Theme Studio name wins; otherwise show Frappe's localized
+       label (server-translated workspace name) so an Arabic session sees
+       e.g. المحاسبة instead of "Accounting". The raw title stays the
+       lookup key for colours, icons and routes. */
+    var customTitle = displayTitle(rawTitle);
+    var title = customTitle !== rawTitle ? customTitle : (page.label || rawTitle);
     /* Use the Frappe workspace slug (lowercase, spaces → hyphens) for navigation */
     var slug  = (frappe.router && frappe.router.slug)
                 ? frappe.router.slug(page.name || "")
                 : (page.name || "").toLowerCase().replace(/ /g, "-");
-    var color = wsColor(title, idx);
-    var icon  = wsIcon(title, page.icon);
-    var desc  = wsDesc(title);
+    var color = wsColor(rawTitle, idx);
+    var icon  = wsIcon(rawTitle, page.icon);
+    var desc  = wsDesc(rawTitle);
+    /* Searchable in the session language and in English alike */
+    var searchText = (rawTitle + " " + (page.label || "") + " " + wsDescSource(rawTitle)).toLowerCase();
 
     return '<a class="st-ws-card" href="/desk/' + encodeURIComponent(slug) + '"' +
            ' data-ws="' + slug + '"' +
+           ' data-search="' + frappe.utils.escape_html(searchText) + '"' +
            ' style="--mod-color:' + color + '"' +
            ' tabindex="0">' +
            '<div class="st-ws-card-icon">' + icon + '</div>' +
            '<div class="st-ws-card-info">' +
-           '<div class="st-ws-card-name">' + frappe.utils.escape_html(displayTitle(title)) + '</div>' +
+           '<div class="st-ws-card-name">' + frappe.utils.escape_html(title) + '</div>' +
            (desc ? '<div class="st-ws-card-desc">' + frappe.utils.escape_html(desc) + '</div>' : '') +
            '</div>' +
            '</a>';
@@ -193,7 +208,8 @@
     for (var i = 0; i < cards.length; i++) {
       var title = (cards[i].querySelector(".st-ws-card-name") || {}).textContent || "";
       var desc  = (cards[i].querySelector(".st-ws-card-desc") || {}).textContent || "";
-      var match = !q || title.toLowerCase().indexOf(q) !== -1 || desc.toLowerCase().indexOf(q) !== -1;
+      var search = cards[i].getAttribute("data-search") || "";
+      var match = !q || title.toLowerCase().indexOf(q) !== -1 || desc.toLowerCase().indexOf(q) !== -1 || search.indexOf(q) !== -1;
       cards[i].style.display = match ? "" : "none";
       if (match) any = true;
     }
@@ -254,11 +270,11 @@
     /* Grid shell with skeleton loaders */
     grid.innerHTML =
       '<div class="st-ws-header">' +
-      '<div class="st-ws-title">All Apps</div>' +
-      '<div class="st-ws-subtitle">Jump to any workspace from here</div>' +
+      '<div class="st-ws-title">' + __("All Apps") + '</div>' +
+      '<div class="st-ws-subtitle">' + __("Jump to any workspace from here") + '</div>' +
       '</div>' +
       '<div class="st-ws-search-wrap">' +
-      '<input id="st-ws-search-input" class="st-ws-search" type="text" placeholder="Search apps…" autocomplete="off">' +
+      '<input id="st-ws-search-input" class="st-ws-search" type="text" placeholder="' + __("Search apps…") + '" autocomplete="off">' +
       '</div>' +
       buildSkeletons(8);
 
@@ -285,7 +301,7 @@
 
       if (!pages.length) {
         grid.insertAdjacentHTML("beforeend",
-          '<div class="st-ws-cards"><div class="st-ws-empty">No workspaces found.</div></div>');
+          '<div class="st-ws-cards"><div class="st-ws-empty">' + __("No workspaces found.") + '</div></div>');
         return;
       }
 
@@ -293,7 +309,7 @@
       for (var i = 0; i < pages.length; i++) {
         html += buildCard(pages[i], i);
       }
-      html += '<div id="st-ws-empty" class="st-ws-empty" style="display:none">No apps match your search.</div>';
+      html += '<div id="st-ws-empty" class="st-ws-empty" style="display:none">' + __("No apps match your search.") + '</div>';
       html += '</div>';
       grid.insertAdjacentHTML("beforeend", html);
 

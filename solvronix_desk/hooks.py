@@ -12,13 +12,19 @@ app_version = "3.3.0"
 required_apps = []
 
 # ── PUBLIC LOGIN ASSETS ────────────────────────────────────────────────────────
-web_include_css = ["/assets/solvronix_desk/css/login.css?v=12"]
-web_include_js = ["/assets/solvronix_desk/js/login_theme.js?v=9"]
+web_include_css = [
+    "/assets/solvronix_desk/css/login.css?v=12",
+    "/assets/solvronix_desk/css/rtl.css?v=1",
+]
+web_include_js = [
+    "/assets/solvronix_desk/js/login_theme.js?v=9",
+    "/assets/solvronix_desk/js/rtl.js?v=1",
+]
 
 # ── AUTHENTICATED DESK ASSETS ──────────────────────────────────────────────────
 # Query versions are bumped whenever an asset changes to invalidate browser cache.
 app_include_css = [
-    "/assets/solvronix_desk/css/solvronix_desk.css?v=71",
+    "/assets/solvronix_desk/css/solvronix_desk.css?v=72",
     "/assets/solvronix_desk/css/sidebar.css?v=39",
     "/assets/solvronix_desk/css/command_palette.css?v=5",
     "/assets/solvronix_desk/css/smart_home.css?v=9",
@@ -37,6 +43,7 @@ app_include_css = [
     "/assets/solvronix_desk/css/dashboard_filter.css?v=2",
     "/assets/solvronix_desk/css/invoice_tabs.css?v=1",
     "/assets/solvronix_desk/css/white_label.css?v=1",
+    "/assets/solvronix_desk/css/rtl.css?v=1",
 ]
 app_include_js = [
     "/assets/solvronix_desk/js/frappe_compat.js?v=5",
@@ -48,11 +55,11 @@ app_include_js = [
     "/assets/solvronix_desk/js/command_palette.js?v=11",
     "/assets/solvronix_desk/js/progressive_forms.js?v=5",
     "/assets/solvronix_desk/js/notification_center.js?v=5",
-    "/assets/solvronix_desk/js/module_cards.js?v=13",
+    "/assets/solvronix_desk/js/module_cards.js?v=14",
     "/assets/solvronix_desk/js/theme_runtime.js?v=13",
     "/assets/solvronix_desk/js/chart_runtime.js?v=5",
     "/assets/solvronix_desk/js/grid_row_slide_panel.js?v=1",
-    "/assets/solvronix_desk/js/workspace_layout.js?v=8",
+    "/assets/solvronix_desk/js/workspace_layout.js?v=9",
     "/assets/solvronix_desk/js/announcements.js?v=3",
     "/assets/solvronix_desk/js/activity_panel.js?v=1",
     "/assets/solvronix_desk/js/stat_buttons.js?v=2",
@@ -60,6 +67,7 @@ app_include_js = [
     "/assets/solvronix_desk/js/quick_entry_extras.js?v=1",
     "/assets/solvronix_desk/js/invoice_tabs.js?v=1",
     "/assets/solvronix_desk/js/white_label.js?v=2",
+    "/assets/solvronix_desk/js/rtl.js?v=1",
 ]
 
 # ── BOOT / INSTALL / DOCUMENT LIFECYCLE HOOKS ──────────────────────────────────

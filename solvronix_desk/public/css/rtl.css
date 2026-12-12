@@ -1,0 +1,760 @@
+/* =============================================================================
+   Solvronix Desk — Arabic / RTL support
+   -----------------------------------------------------------------------------
+   Loaded on Desk and on website/login pages (see hooks.py). Every rule in this
+   file is scoped under html[dir="rtl"], so English / LTR rendering is byte-for-
+   byte unaffected. Frappe already sets dir="rtl" for ar, he, fa and ps; this
+   file mirrors the theme's physical CSS and leaves logical layout to Frappe.
+   ============================================================================= */
+
+/* ── 1. TYPOGRAPHY ───────────────────────────────────────────────────────── */
+/* System Arabic stack only — no bundled or downloaded font. Segoe UI covers
+   Arabic on Windows 8+, Geeza Pro on Apple, Noto on Linux/Android. */
+html[dir="rtl"] {
+  --st-rtl-font: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic",
+    "Geeza Pro", "Dubai", Tahoma, Arial, sans-serif;
+  --st-rtl-mono: "Cascadia Code", Menlo, Monaco, Consolas,
+    "Courier New", monospace;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] .form-control,
+html[dir="rtl"] input,
+html[dir="rtl"] button,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .page-card,
+html[dir="rtl"] .modal,
+html[dir="rtl"] .dropdown-menu,
+html[dir="rtl"] .tooltip,
+html[dir="rtl"] .popover {
+  font-family: var(--st-rtl-font) !important;
+}
+
+/* Arabic is a connected script: any positive letter-spacing breaks the joins.
+   Reset it for the whole RTL UI, then restore normal spacing for code. */
+html[dir="rtl"],
+html[dir="rtl"] body,
+html[dir="rtl"] body * {
+  letter-spacing: normal !important;
+}
+
+html[dir="rtl"] code,
+html[dir="rtl"] pre,
+html[dir="rtl"] kbd,
+html[dir="rtl"] samp,
+html[dir="rtl"] .sts-hex,
+html[dir="rtl"] .sts-code-field textarea,
+html[dir="rtl"] .st-cp-kbd-hint,
+html[dir="rtl"] .st-cp-hint kbd {
+  font-family: var(--st-rtl-mono) !important;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: embed;
+}
+
+/* Latin-first values stay readable inside an RTL form. */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] .st-ud-email,
+html[dir="rtl"] .st-tb-search-kbd,
+html[dir="rtl"] .st-cp-kbd-hint,
+html[dir="rtl"] .st-cp-hint kbd {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+html[dir="rtl"] .st-cp-input,
+html[dir="rtl"] #st-lang-search,
+html[dir="rtl"] #st-module-search,
+html[dir="rtl"] #st-options-search {
+  unicode-bidi: plaintext;
+}
+
+/* ── 2. GLOBAL FLOW / UTILITIES ──────────────────────────────────────────── */
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+/* Bootstrap's physical helpers are still used by Frappe and ERPNext pages.
+   Mirror them so “left” and “right” keep their visual meaning in RTL. */
+html[dir="rtl"] .text-left {
+  text-align: right !important;
+}
+html[dir="rtl"] .text-right {
+  text-align: left !important;
+}
+html[dir="rtl"] .float-left {
+  float: right !important;
+}
+html[dir="rtl"] .float-right {
+  float: left !important;
+}
+html[dir="rtl"] .pull-left {
+  float: right !important;
+}
+html[dir="rtl"] .pull-right {
+  float: left !important;
+}
+
+html[dir="rtl"] .dropdown-menu {
+  text-align: right;
+}
+html[dir="rtl"] .dropdown-menu-right {
+  right: auto !important;
+  left: 0 !important;
+}
+html[dir="rtl"] .dropdown-menu-left {
+  left: auto !important;
+  right: 0 !important;
+}
+html[dir="rtl"] .modal-header .close,
+html[dir="rtl"] .modal-header .btn-modal-close {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .modal-footer > :not(:first-child) {
+  margin-left: 0;
+  margin-right: 0.25rem;
+}
+
+/* Tables and reports: start-align every cell; numeric/right helpers were
+   already mirrored by the utility rules above. */
+html[dir="rtl"] .table > thead > tr > th,
+html[dir="rtl"] .table > tbody > tr > td,
+html[dir="rtl"] .table > tbody > tr > th,
+html[dir="rtl"] .dt-cell__content,
+html[dir="rtl"] .dt-header .dt-cell__content,
+html[dir="rtl"] .frappe-list .list-row {
+  text-align: right;
+}
+html[dir="rtl"]:not([data-theme="dark"]) .datatable .dt-cell {
+  border-right: 0 !important;
+  border-left: 1px solid var(--st-border) !important;
+}
+
+/* ── 3. ACCENT STRIPES / ALERTS ──────────────────────────────────────────── */
+/* Form section heads use a left accent bar. */
+html[dir="rtl"] .form-section .section-head,
+html[dir="rtl"] .section-head {
+  border-left: 0 !important;
+  border-right: 4px solid var(--st-accent) !important;
+  padding-left: 0 !important;
+  padding-right: 12px !important;
+}
+
+/* Light-mode page head uses a left accent stripe. */
+html[dir="rtl"]:not([data-theme="dark"]) .desk-page > .page-head,
+html[dir="rtl"]:not([data-theme="dark"]) .layout-main-section > .page-head {
+  padding: 14px 18px 14px 20px !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.07) !important;
+  border-right: 4px solid var(--st-accent) !important;
+}
+
+html[dir="rtl"] .alert,
+html[dir="rtl"] .alert-primary,
+html[dir="rtl"] .alert-info {
+  border-left: 1px solid transparent !important;
+  border-right: 4px solid var(--st-accent) !important;
+}
+html[dir="rtl"] .alert-success {
+  border-right-color: #16a34a !important;
+}
+html[dir="rtl"] .alert-danger,
+html[dir="rtl"] .alert-error {
+  border-right-color: #dc2626 !important;
+}
+html[dir="rtl"] .alert-warning {
+  border-right-color: #ca8a04 !important;
+}
+html[dir="rtl"][data-theme="dark"] .alert-primary,
+html[dir="rtl"][data-theme="dark"] .alert-info {
+  border-right-color: var(--st-accent) !important;
+}
+
+/* ── 4. TOP TOOLBAR ──────────────────────────────────────────────────────── */
+/* html[dir] reverses the flex row: the clock/Today block moves to the right,
+   the language/options group to the left. Workspace Classic explicitly pins
+   .st-tb-right with margin-left:auto, which is the wrong physical side in RTL. */
+html[dir="rtl"] #st-top-toolbar .st-tb-right {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] #st-top-toolbar .desktop-notifications .dropdown-menu {
+  right: auto !important;
+  left: 0 !important;
+}
+
+html[dir="rtl"] #st-tb-search {
+  padding: 4px 9px 4px 10px;
+}
+html[dir="rtl"] .st-tb-search-text {
+  text-align: right;
+}
+html[dir="rtl"] #st-user-btn {
+  padding: 4px 4px 4px 8px;
+}
+
+/* Language + user menus */
+html[dir="rtl"] #st-lang-dropdown,
+html[dir="rtl"] #st-user-dropdown {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .st-lang-item {
+  text-align: right;
+}
+html[dir="rtl"] .st-lang-item .st-lang-check {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .st-ud-item {
+  text-align: right;
+}
+html[dir="rtl"] .st-ud-state {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .st-ud-logout svg {
+  transform: scaleX(-1);
+}
+
+/* Sidebar module switcher */
+html[dir="rtl"] #st-module-switch-btn {
+  text-align: right;
+}
+html[dir="rtl"] #st-module-switch-btn .st-chevron {
+  margin-left: 0;
+  margin-right: auto;
+}
+/* Setup guide banner */
+html[dir="rtl"] #st-setup-guide {
+  border-left: 1px solid var(--st-card-border, rgba(0, 0, 0, 0.08));
+  border-right: 3px solid var(--st-accent);
+  padding: 14px 18px 14px 40px;
+}
+html[dir="rtl"] #st-setup-guide .st-sg-dismiss {
+  right: auto;
+  left: 12px;
+}
+
+/* ── 5. ALL OPTIONS PANEL ────────────────────────────────────────────────── */
+html[dir="rtl"] #st-options-panel {
+  right: auto;
+  left: -420px;
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.18);
+  transition: left 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+html[dir="rtl"] #st-options-panel.open {
+  left: 0;
+}
+html[dir="rtl"] .st-op-section-head .st-op-toggle {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .st-op-section-head.collapsed .st-op-toggle {
+  transform: rotate(90deg);
+}
+html[dir="rtl"] .st-op-item:hover {
+  transform: translateX(-2px);
+}
+html[dir="rtl"] .st-op-item .st-op-dot {
+  margin-right: 0;
+  margin-left: 3px;
+}
+
+/* ── 6. SIDEBAR + ICON RAIL ──────────────────────────────────────────────── */
+/* Frappe keeps the sidebar in flow, so the flex row reverses automatically.
+   Only its physical border, hover nudge and mobile drawer offsets need work. */
+html[dir="rtl"] .body-sidebar,
+html[dir="rtl"] .body-sidebar-container > .body-sidebar,
+html[dir="rtl"] .body-sidebar-container.expanded .body-sidebar {
+  border-right: 0 !important;
+  border-left: 1px solid var(--sidebar-border-color, rgba(0, 0, 0, 0.08)) !important;
+}
+html[dir="rtl"][data-theme="dark"] .body-sidebar,
+html[dir="rtl"][data-theme="dark"] .body-sidebar-container > .body-sidebar,
+html[dir="rtl"][data-theme="dark"] .body-sidebar-container.expanded .body-sidebar,
+html[dir="rtl"][data-theme="dark"] .body-sidebar-container .body-sidebar-placeholder {
+  border-right-color: transparent !important;
+  border-left-color: var(--st-sidebar-border, rgba(255, 255, 255, 0.06)) !important;
+}
+html[dir="rtl"]:not([data-theme="dark"]) .body-sidebar,
+html[dir="rtl"]:not([data-theme="dark"]) .body-sidebar-container > .body-sidebar,
+html[dir="rtl"]:not([data-theme="dark"]) .body-sidebar-container.expanded .body-sidebar,
+html[dir="rtl"]:not([data-theme="dark"]) .body-sidebar-container .body-sidebar-placeholder,
+html[dir="rtl"]:not([data-theme="dark"]) .desk-sidebar {
+  border-right: 0 !important;
+  border-left: 1px solid var(--st-sidebar-border, rgba(0, 0, 0, 0.08)) !important;
+}
+
+html[dir="rtl"] .desk-sidebar .sidebar-item:hover,
+html[dir="rtl"] .desk-sidebar .standard-sidebar-item:hover {
+  transform: translateX(-2px);
+}
+
+/* Sidebar collapse chevron: the theme rotates Frappe's icon 180° when the
+   panel is open. In RTL the runtime already mirrors the left/right glyph, so
+   the extra rotation would cancel it out. */
+html[dir="rtl"] .body-sidebar-container.expanded .collapse-sidebar-link svg,
+html[dir="rtl"] .body-sidebar-container.expanded .collapse-sidebar-link .icon {
+  transform: none;
+}
+
+html[dir="rtl"][data-theme="dark"] .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor {
+  border-left: 0 !important;
+  border-right: 3px solid var(--st-sidebar-active, var(--st-accent)) !important;
+  padding-left: 4px !important;
+  padding-right: 5px !important;
+}
+
+html[dir="rtl"] #st-icon-rail {
+  border-right: 0;
+  border-left: 1px solid var(--sidebar-border-color, #ededed);
+}
+html[dir="rtl"][data-theme="dark"] #st-icon-rail {
+  border-left-color: rgba(255, 255, 255, 0.06);
+}
+
+html[dir="rtl"] .st-sidebar-tooltip {
+  left: auto;
+  right: 72px;
+}
+
+/* Frappe v16's own slide-out sidebar panel and its edge/arrow are absolutely
+   positioned from the left in core CSS. The panel opens beside the sidebar, so
+   in RTL it must open to its left. */
+html[dir="rtl"] .sidebar-panel {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid var(--outline-gray-1);
+  box-shadow: rgba(0, 0, 0, 0.1) -8px 0 8px;
+}
+html[dir="rtl"] .body-sidebar-container.expanded .sidebar-panel {
+  left: auto;
+  right: var(--sidebar-width);
+}
+html[dir="rtl"] .body-sidebar-container:not(.expanded) .sidebar-panel {
+  left: auto;
+  right: var(--sidebar-collapsed-width);
+}
+html[dir="rtl"] .sidebar-edge {
+  left: auto;
+  right: calc(var(--sidebar-width) - 4px);
+  cursor: e-resize;
+  transition: right 0.3s ease-in-out;
+}
+html[dir="rtl"] .body-sidebar-container:not(.expanded) .sidebar-edge {
+  left: auto;
+  right: calc(var(--sidebar-collapsed-width) - 4px);
+  cursor: w-resize;
+}
+html[dir="rtl"] .sidebar-collapse-arrow {
+  left: auto;
+  right: calc(var(--sidebar-width) - 12px);
+  transition: opacity 0.15s ease, right 0.3s ease-in-out,
+    background-color 0.15s ease;
+}
+html[dir="rtl"] .body-sidebar-container:not(.expanded) .sidebar-collapse-arrow {
+  left: auto;
+  right: calc(var(--sidebar-collapsed-width) - 12px);
+}
+
+html[dir="rtl"] body.st-sidebar-collapsed .layout-main-section,
+html[dir="rtl"] body.st-sidebar-collapsed .page-container {
+  margin-left: 0 !important;
+  margin-right: var(--st-sidebar-collapsed) !important;
+}
+
+/* Form side panels (right rail in LTR, left rail in RTL). */
+html[dir="rtl"] .layout-side-section,
+html[dir="rtl"] .layout-side-section .form-sidebar,
+html[dir="rtl"] .layout-side-section .sidebar-wrapper,
+html[dir="rtl"] .form-builder-container .form-sidebar {
+  border-left: 0 !important;
+  border-right: 1px solid var(--border-color, #e2e8f0) !important;
+}
+html[dir="rtl"][data-theme="dark"] .layout-side-section,
+html[dir="rtl"][data-theme="dark"] .layout-side-section .form-sidebar,
+html[dir="rtl"][data-theme="dark"] .layout-side-section .sidebar-wrapper,
+html[dir="rtl"][data-theme="dark"] .form-builder-container .form-sidebar {
+  border-right-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ── 7. NOTIFICATION CENTER ──────────────────────────────────────────────── */
+html[dir="rtl"] .st-notif-badge {
+  right: auto;
+  left: 2px;
+}
+html[dir="rtl"] #st-notif-panel {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--border-color, #e2e8f0);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  transform: translateX(-100%);
+}
+html[dir="rtl"] #st-notif-panel.open {
+  transform: translateX(0);
+}
+html[dir="rtl"] .st-notif-item.unread::before {
+  left: auto;
+  right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+/* ── 8. GRID ROW SLIDE PANEL ─────────────────────────────────────────────── */
+html[dir="rtl"] body.st-grid-slide-panel-enabled .form-in-grid {
+  right: auto !important;
+  left: 0 !important;
+  border-left: 0 !important;
+  border-right: 1px solid var(--st-border) !important;
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.18) !important;
+}
+@starting-style {
+  html[dir="rtl"] body.st-grid-slide-panel-enabled .form-in-grid {
+    transform: translateX(-100%);
+  }
+}
+
+/* ── 9. COMMAND PALETTE ──────────────────────────────────────────────────── */
+html[dir="rtl"] .st-cp-count {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+html[dir="rtl"] .st-cp-item-text {
+  text-align: right;
+}
+
+/* ── 10. THEME STUDIO ────────────────────────────────────────────────────── */
+/* The settings rail is the first grid column; direction:rtl puts column 1 on
+   the right, so only its edge border and inner physical offsets change. */
+html[dir="rtl"] .sts-controls {
+  border-right: 0;
+  border-left: 1px solid #dedbd3;
+}
+html[dir="rtl"] .sts-preset,
+html[dir="rtl"] .sts-tabs button {
+  text-align: right;
+}
+html[dir="rtl"] .sts-section-title > button {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .sts-control-search span {
+  left: auto;
+  right: 10px;
+}
+html[dir="rtl"] .sts-control-search input {
+  padding: 0 30px 0 10px;
+}
+html[dir="rtl"] .sts-inspector-controls {
+  padding-right: 0;
+  padding-left: 4px;
+}
+html[dir="rtl"] .sts-check i::after {
+  left: auto;
+  right: 2px;
+}
+html[dir="rtl"] .sts-check input:checked + i::after {
+  transform: translateX(-13px);
+}
+html[dir="rtl"] .sts-name-row > span {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+html[dir="rtl"] .sts-palette-preview {
+  background: linear-gradient(270deg, var(--studio-chart-1, #1B3F7E), var(--studio-chart-2, #F57C00));
+}
+
+/* Preview canvas: the mock shell inherits dir=rtl, so flex order already
+   reverses. Mirror the remaining physical borders and icon/“end” offsets. */
+html[dir="rtl"] .sts-preview-sidebar,
+html[dir="rtl"] .sts-preview-rail {
+  border-right: 0;
+  border-left: 1px solid color-mix(in srgb, var(--studio-sidebar-text) 12%, transparent);
+}
+html[dir="rtl"] .sts-preview-sidebar.is-expanded .sts-preview-collapse {
+  padding-left: 0;
+  padding-right: 10px;
+}
+html[dir="rtl"] .sts-search kbd,
+html[dir="rtl"] .sts-nav-actions,
+html[dir="rtl"] .sts-history {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .sts-compare-label {
+  right: auto;
+  left: 8px;
+}
+html[dir="rtl"] .sts-drag {
+  right: auto;
+  left: 7px;
+}
+html[dir="rtl"] .sts-activity-row > strong {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir="rtl"] .sts-quick-actions > div:last-child button,
+html[dir="rtl"] .sts-chart-registry [data-select-chart],
+html[dir="rtl"] .sts-chart-preview-card {
+  text-align: right;
+}
+html[dir="rtl"] .sts-table-row strong {
+  text-align: left;
+}
+html[dir="rtl"] .sts-login-forgot {
+  text-align: left;
+}
+html[dir="rtl"] .sts-chart-advanced > summary small {
+  margin-left: 0;
+  margin-right: 18px;
+}
+html[dir="rtl"] .sts-context-inspector .sts-chart-controls {
+  padding-right: 0;
+  padding-left: 3px;
+}
+html[dir="rtl"] .sts-chart-preview-legend i:nth-of-type(2) {
+  margin-left: 0;
+  margin-right: 6px;
+}
+html[dir="rtl"] .sts-chart-preview-tooltip {
+  right: auto;
+  left: 18px;
+}
+
+@media (max-width: 1050px) {
+  /* Stacked panes have no edge to draw. */
+  html[dir="rtl"] .sts-controls {
+    border-left: 0;
+  }
+}
+
+/* ── 11. WORKSPACE CLASSIC ───────────────────────────────────────────────── */
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-app-name {
+  padding: 0 6px 0 10px;
+}
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-drop {
+  left: auto;
+  right: 0;
+}
+
+/* Status steps are chevrons pointing right in LTR; mirror the clip and the
+   overlap so the sequence still flows toward the start edge. */
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-statusbar {
+  padding-right: 0;
+  padding-left: 28px;
+}
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-has-ribbon > .st-ws-statusbar {
+  padding-right: 0;
+  padding-left: var(--st-ws-ribbon-w);
+}
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-step {
+  margin-left: 0;
+  margin-right: -6px;
+  padding: 0 20px 0 16px;
+  clip-path: polygon(100% 0, 9px 0, 0 50%, 9px 100%, 100% 100%, calc(100% - 9px) 50%);
+}
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-step:first-child {
+  margin-right: 0;
+  padding-right: 14px;
+  border-radius: 0 var(--st-radius-sm, 4px) var(--st-radius-sm, 4px) 0;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+}
+
+/* Corner ribbon moves from top-right to top-left. */
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-ribbon {
+  right: auto;
+  left: 0;
+}
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-ribbon span {
+  right: auto;
+  left: -34px;
+  transform: rotate(-45deg);
+}
+
+html[dir="rtl"][data-st-layout="workspace"] .st-ws-drawer-body {
+  left: auto;
+  right: 0;
+}
+
+/* ── 12. SMART HOME ──────────────────────────────────────────────────────── */
+html[dir="rtl"] .st-sh-library {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--border-color, #e4e7eb);
+  box-shadow: 24px 0 70px rgba(16, 24, 40, 0.18);
+  transform: translateX(-105%);
+}
+html[dir="rtl"] .st-sh-library.is-open {
+  transform: translateX(0);
+}
+html[dir="rtl"] .st-sh-drag-tools {
+  right: auto;
+  left: 8px;
+}
+html[dir="rtl"] .st-sh-kpi::after {
+  right: auto;
+  left: -28px;
+}
+html[dir="rtl"] .st-sh-library-item,
+html[dir="rtl"] .st-sh-build-widget {
+  text-align: right;
+}
+html[dir="rtl"] .st-sh-all-ws {
+  margin-left: 0;
+  margin-right: 4px;
+}
+html[dir="rtl"] .st-sh-doc-row:hover .st-sh-row-arrow,
+html[dir="rtl"] .st-sh-pending-row:hover .st-sh-row-arrow {
+  transform: translateX(-3px);
+}
+html[dir="rtl"] .st-sh-remove-widget {
+  right: auto;
+  left: -11px;
+}
+
+/* ── 13. LOGIN — CENTERED CARD ───────────────────────────────────────────── */
+/* The card header deliberately centres its logo, title and subtitle, even
+   though Frappe marks it .text-left. Keep that intent in RTL instead of
+   letting the global .text-left mirror win. */
+html[dir="rtl"] .page-card-head.text-left {
+  text-align: center !important;
+}
+html[dir="rtl"] .for-login .page-card .form-control,
+html[dir="rtl"] .for-forgot .page-card .form-control,
+html[dir="rtl"] .for-signup .page-card .form-control {
+  padding: 0 35px 0 40px !important;
+}
+html[dir="rtl"] .for-login .page-card .field-icon,
+html[dir="rtl"] .for-forgot .page-card .field-icon,
+html[dir="rtl"] .for-signup .page-card .field-icon {
+  left: auto !important;
+  right: 12px !important;
+}
+html[dir="rtl"] .for-login .page-card .toggle-password,
+html[dir="rtl"] .for-forgot .page-card .toggle-password,
+html[dir="rtl"] .for-signup .page-card .toggle-password {
+  right: auto !important;
+  left: 12px !important;
+}
+
+/* ── 14. LOGIN — SPLIT SCREEN ────────────────────────────────────────────── */
+/* The 56/44 grid reverses with direction:rtl (hero on the right, form on the
+   left). Only the decorative diagonal and field icons are physical. */
+html[dir="rtl"] .sl-has-pattern .sl-hero::after {
+  right: auto;
+  left: -40%;
+  transform: rotate(32deg);
+}
+html[dir="rtl"] body.sl-split .sl-back-link {
+  margin: 0 12px 20px 0;
+}
+html[dir="rtl"] body.sl-split .sl-card .field-icon {
+  left: auto !important;
+  right: 18px !important;
+}
+html[dir="rtl"] body.sl-split .sl-card .toggle-password {
+  right: auto !important;
+  left: 4px !important;
+  padding: 14px;
+}
+
+/* ── 15. PHONE / TABLET BREAKPOINTS ──────────────────────────────────────── */
+@media (max-width: 767.98px) {
+  /* Toolbar stays at the inline end (left in RTL). */
+  html[dir="rtl"] #st-top-toolbar .st-tb-right {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  /* All Options becomes a full-width sheet that slides from the left. */
+  html[dir="rtl"] #st-options-panel {
+    right: auto;
+    left: -100%;
+  }
+  html[dir="rtl"] #st-options-panel.open {
+    left: 0;
+  }
+  html[dir="rtl"] #st-setup-guide {
+    padding: 14px 14px 14px 44px;
+  }
+  html[dir="rtl"] #st-setup-guide .st-sg-dismiss {
+    top: 4px;
+    left: 4px;
+    right: auto;
+  }
+
+  /* Notification panel keeps its edge but drops the wrong border. */
+  html[dir="rtl"] #st-notif-panel {
+    border-right: none;
+  }
+
+  /* Frappe's drawer: rail on the right, module sidebar beside it. */
+  html[dir="rtl"] .body-sidebar-container.expanded .overlay {
+    left: 0;
+    right: var(--sidebar-width);
+    width: auto;
+  }
+  html[dir="rtl"] .body-sidebar-container.expanded .body-sidebar {
+    left: auto;
+    right: 0;
+  }
+  html[dir="rtl"] .body-sidebar-container.expanded .sidebar-panel {
+    left: auto;
+    right: 0;
+  }
+  html[dir="rtl"] .body-sidebar-container:not(.expanded) .body-sidebar > * {
+    transform: translateX(12px);
+  }
+  html[dir="rtl"] body:has(.body-sidebar-container.expanded) #st-icon-rail {
+    left: auto;
+    right: 0;
+  }
+  html[dir="rtl"] body:has(#st-icon-rail) .body-sidebar-container.expanded .body-sidebar {
+    left: auto;
+    right: var(--st-rail-width, 72px);
+  }
+  html[dir="rtl"] body:has(#st-icon-rail) .body-sidebar-container.expanded .overlay {
+    left: 0;
+    right: calc(var(--sidebar-width) + var(--st-rail-width, 72px));
+    width: auto;
+  }
+
+  /* Page head accent stripe on phones. */
+  html[dir="rtl"]:not([data-theme="dark"]) .desk-page > .page-head,
+  html[dir="rtl"]:not([data-theme="dark"]) .layout-main-section > .page-head {
+    border-left-width: 1px !important;
+    border-right-width: 3px !important;
+  }
+
+  /* Workspace scope bar. */
+  html[dir="rtl"][data-st-layout="workspace"] .st-ws-statusbar,
+  html[dir="rtl"][data-st-layout="workspace"] .st-ws-has-ribbon > .st-ws-statusbar {
+    padding-left: 0;
+  }
+
+  /* Smart Home library and edit tools. */
+  html[dir="rtl"] .st-sh-library {
+    border-right: none;
+  }
+  html[dir="rtl"] .st-sh-all-ws {
+    margin-right: 0;
+  }
+  html[dir="rtl"] .st-sh-remove-widget {
+    left: -8px;
+    right: auto;
+  }
+
+  /* Split login's tighter back-link gutter. */
+  html[dir="rtl"] body.sl-split .sl-back-link {
+    margin-right: 4px;
+  }
+}
